@@ -1,0 +1,17 @@
+{
+  "name": "workshop-test-project",
+  "version": "0.0.1",
+  "description": "pom with wdio",
+  "private": "true",
+  "type": "module",
+  "devDependencies": {
+    "@wdio/cli": "^9.29.1",
+    "@wdio/local-runner": "^9.29.1",
+    "@wdio/mocha-framework": "^9.29.1",
+    "@wdio/spec-reporter": "^9.29.1",
+    "@wdio/visual-service": "^10.1.0"
+  },
+  "scripts": {
+    "test": "wdio run src/config/wdio.conf.js"
+  }
+}
