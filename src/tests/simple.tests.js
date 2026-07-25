@@ -1,8 +1,12 @@
+import DashboardPage from "../po/pages/dashboard.page.js";
+import DoctorsPage from "../po/pages/doctors.page.js";
+
+const dashboardPage = new DashboardPage();
+const doctorsPage = new DoctorsPage();
+
 describe("Doctors page", () => {
   beforeEach(async () => {
-    await browser.url(
-      "https://ej2.syncfusion.com/showcase/angular/appointmentplanner/#/dashboard",
-    );
+    await dashboardPage.open();
   });
 
   it("Check page title", async () => {
@@ -12,21 +16,15 @@ describe("Doctors page", () => {
   });
 
   it("Open modal window for adding new a doctor", async () => {
-    // click on doctors item in the side menu
-    await $('//span[text()="Doctors"]').click();
-    // click on add new doctor btn
-    await $('//button[text()="Add New Doctor"]').click();
-    // check that a modal window displayed
-    await expect($(".new-doctor-dialog")).toBeDisplayed();
+    await dashboardPage.sideMenu.item("doctors").click();
+    await doctorsPage.doctorsListHeader.addNewDoctorBtn.click();
+    await expect(doctorsPage.addDoctorModal.rootEl).toBeDisplayed();
   });
 
   it("Add a new doctor", async () => {
-    //click on doctors item in the side menu
     await $('//span[text()="Doctors"]').click();
-    //click on add new doctor btn
-    await $('//button[text()="Add New Doctor"]').click();
-    //wait for visibility of modal window
-    await $(".new-doctor-dialog").waitForDisplayed();
+    await doctorsPage.doctorsListHeader.addNewDoctorBtn.click();
+    await doctorsPage.addDoctorModal.rootEl.waitForDisplayed();
 
     await $('[name="Name"]').setValue("John Doe");
     await $("#DoctorMobile").setValue("1234567891");
@@ -35,7 +33,7 @@ describe("Doctors page", () => {
     await $('[name="Designation"]').setValue("Test");
 
     await $('//button[text()="Save"]').click();
-    await expect($(".new-doctor-dialog")).not.toBeDisplayed();
+    await expect(doctorsPage.addDoctorModal.rootEl).not.toBeDisplayed();
 
     await expect($("#Specialist_8").$(".name")).toHaveText("Dr. John Doe");
     await expect($("#Specialist_8").$(".education")).toHaveText("Basic", {
@@ -43,10 +41,10 @@ describe("Doctors page", () => {
     });
   });
   it("Close a modal window for adding a new doctor", async () => {
-    await $('//span[text()="Doctors"]').click();
-    await $(".specialization-types button.e-control").click();
-    await $(".new-doctor-dialog").waitForDisplayed();
+    await dashboardPage.sideMenu.item("doctors").click();
+    await doctorsPage.doctorsListHeader.addNewDoctorBtn.click();
+    await doctorsPage.addDoctorModal.rootEl.waitForDisplayed();
     await $(".new-doctor-dialog .e-dlg-closeicon-btn").click();
-    await expect($(".new-doctor-dialog")).not.toBeDisplayed();
+    await expect(doctorsPage.addDoctorModal.rootEl).not.toBeDisplayed();
   });
 });
