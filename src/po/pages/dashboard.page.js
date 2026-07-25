@@ -1,17 +1,12 @@
 import SideMenuComponent from "../components/common/sidemenu.component";
-
-class DashboardPage {
-    constructor() {
-        this.sideMenu = new SideMenuComponent();
-    }
-
-    
-  async open() {
-    await browser.url(
-      "https://ej2.syncfusion.com/showcase/angular/appointmentplanner/#/dashboard",
+import BasePage from "./base.page";
+class DashboardPage extends BasePage {
+  constructor() {
+    super(
+      "/showcase/angular/appointmentplanner/#/dashboard",
     );
+    this.sideMenu = new SideMenuComponent();
   }
 }
-
 
 export default DashboardPage;
